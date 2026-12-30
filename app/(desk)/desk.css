@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    --font-body: var(--font-karla), 'Helvetica Neue', sans-serif;
+    --font-heading: var(--font-zilla-slab), Georgia, serif;
+    --font-hand: var(--font-kalam), 'Segoe Print', cursive;
+    --focus: #ffd28a;
+  }
+
+  body {
+    background: #1b1416;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* ── The phone's colors follow the sky. Night is the default ── */
+  [data-theme] {
+    --background: #141b3c;
+    --foreground: #f8edd6;
+    --muted: #b4bbdc;
+    --accent: #ffc56a;
+    --on-accent: #22160c;
+    --focus: var(--accent);
+    --border: #2d3763;
+    --card-bg: #1f2850;
+    --outline: #0b1026;
+    --sky-text: #f8edd6;
+    --sky-top: #101833;
+    --sky-glow: rgba(20, 26, 60, 0.75);
+  }
+
+  [data-theme='day'] {
+    --background: #fcf5e6;
+    --foreground: #2f2329;
+    --muted: #6d5d5b;
+    --accent: #b2432a;
+    --on-accent: #fff8ea;
+    --border: #e5d6b9;
+    --card-bg: #f4e8cf;
+    --outline: #2f2329;
+    --sky-text: #1d2036;
+    --sky-top: #7fb0dc;
+    --sky-glow: rgba(255, 255, 255, 0.8);
+  }
+
+  [data-theme='sunset'] {
+    --background: #2a1c40;
+    --muted: #cdb7d6;
+    --border: #493362;
+    --card-bg: #37274f;
+    --outline: #170e26;
+    --sky-top: #3d3a78;
+    --sky-glow: rgba(70, 34, 92, 0.8);
+  }
+}

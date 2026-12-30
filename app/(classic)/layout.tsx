@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Playfair_Display, DM_Mono, DM_Sans } from 'next/font/google';
-import './globals.css';
+import '../globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import ThemeProvider from '@/components/layout/ThemeProvider';

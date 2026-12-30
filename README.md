@@ -1,15 +1,15 @@
 # Alex Georgiev — Personal Website
 
-My personal portfolio site built with Next.js, TypeScript, and Tailwind CSS. Designed with an editorial, minimalist aesthetic featuring warm tones, intentional typography, and Framer Motion animations.
+My personal portfolio site built with Next.js, TypeScript, Tailwind CSS and Framer Motion. The home page is an illustrated desk where each object opens a section, and the view out of the window follows the season and the time of day on the visitor's own clock.
 
 **Live:** [alexsg2.github.io/Personal-Website](https://alexsg2.github.io/Personal-Website)
 
 ## Tech Stack
 
-- **Framework:** Next.js 14 (App Router, static export)
+- **Framework:** Next.js 16 (App Router, static export)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS
-- **Animations:** Framer Motion
+- **Animations:** Framer Motion for pop-ups and cards, Tailwind keyframes for what passes by the window
 - **Icons:** Lucide React + Devicons
 - **Hosting:** GitHub Pages
 
@@ -63,35 +63,41 @@ npm run build
 ## Project Structure
 
 ```
-├── app/                    # Next.js App Router pages
-│   ├── layout.tsx          # Root layout (fonts, navbar, footer)
-│   ├── page.tsx            # Home page (Hero section)
-│   ├── about/              # About page
-│   └── projects/           # Filterable project gallery
+├── app/
+│   ├── (desk)/             # Home page, with its own layout and styles
+│   └── (classic)/          # Layout shared by the two pages below
+│       ├── about/          # About page
+│       └── projects/       # Filterable project gallery
 ├── components/
-│   ├── layout/             # App-wide layout components
-│   │   ├── Footer/
-│   │   ├── Navbar/
-│   │   ├── SectionNav/
-│   │   ├── SnapManager/
-│   │   └── ThemeProvider/
+│   ├── desk/               # The home page
+│   │   ├── Computer/       # The desk and its pop-ups on a computer
+│   │   ├── Phone/          # The desk and its sections on a phone
+│   │   ├── AboutMe/        # The photo and introduction, on both layouts
+│   │   ├── WorldMap/       # The travel map, on both layouts
+│   │   ├── outside/        # The clock, the views and everything that passes by
+│   │   └── art/            # Pictures used by both layouts
+│   ├── layout/             # Navbar, footer and theme for the classic pages
 │   ├── sections/           # Page-level content sections
-│   │   ├── About/
-│   │   ├── Hero/
-│   │   └── Projects/
 │   └── ui/                 # Reusable UI components
-│       ├── ProjectCard/
-│       ├── ProjectFilter/
-│       └── ProjectModal/
-├── info/                   # Content data (projects, skills)
-│   ├── projects.ts
-│   └── skills.ts
+├── info/                   # Content data
+│   ├── desk.ts             # Everything written on the home page
+│   ├── projects.ts         # Projects on the gallery page
+│   └── skills.ts           # Skills on the About page
 └── public/                 # Static assets (images, resume)
 ```
 
 Each component lives in its own folder, making it easy to add co-located styles, tests, or utilities alongside it.
 
-## Adding a New Project
+## The Desk
+
+- **Text:** edit `info/desk.ts`. Projects go newest first, and one without a `year` gets an "In progress" ribbon. A new project also needs a picture in `components/desk/ProjectIcon/`. Games are listed apart, in `games`, and a game I made needs a cover in `components/desk/gameCovers.ts` too.
+- **Resume:** replace `public/resume.pdf`.
+- **Travel:** hidden until `shown` is `true` in `travel` in `info/desk.ts`. It's the board on the wall on a computer, and part of About me on a phone. Places, notes and the next trip are in `travel` too. A place's latitude and longitude put its pin on the map. Photos go in `components/desk/art/` and are named in `components/desk/tripPhotos.ts`, at 4 to 3.
+- **About me:** the box of cards on the desk opens it. The text is `about` in `info/desk.ts`.
+- **Weather:** `components/desk/outside/moods.ts` picks the view, and `schedule.ts` next to it lists what passes by in each one.
+- **Credit:** the project pictures are from Streamline's Ultimate Colors set (CC BY 4.0), so the credit in the laptop and at the end of the phone page has to stay.
+
+## Adding a Project to the Gallery Page
 
 Edit `info/projects.ts` and add an entry to the `projects` array:
 
@@ -110,7 +116,5 @@ Edit `info/projects.ts` and add an entry to the `projects` array:
   liveUrl: 'https://...',
 }
 ```
-
-Set `featured: true` to show it on the home page (top 6 by date).
 
 Drop the thumbnail image into `public/images/projects/`.
